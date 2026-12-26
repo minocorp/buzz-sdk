@@ -1,6 +1,6 @@
 {
   "name": "buzz-sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Runtime-neutral TypeScript SDK for the Buzz protocol (block/buzz) — pure Nostr/NIP-29 builders, NIP-42/98/OA/FI/AE auth, dual HTTP/WS transport, and ergonomic domain clients.",
   "license": "Apache-2.0",
   "homepage": "https://github.com/minocorp/buzz-sdk#readme",
