@@ -1,0 +1,105 @@
+{
+  "name": "buzz-sdk",
+  "version": "0.1.0",
+  "description": "Runtime-neutral TypeScript SDK for the Buzz protocol (block/buzz) — pure Nostr/NIP-29 builders, NIP-42/98/OA/FI/AE auth, dual HTTP/WS transport, and ergonomic domain clients.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/minocorp/buzz-sdk#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/minocorp/buzz-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/minocorp/buzz-sdk/issues"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "buzz",
+    "nostr",
+    "nip-29",
+    "nip-42",
+    "nip-98",
+    "blossom",
+    "sdk",
+    "typescript",
+    "agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol/index.d.ts",
+      "import": "./dist/protocol/index.js"
+    },
+    "./transport": {
+      "types": "./dist/transport/index.d.ts",
+      "import": "./dist/transport/index.js"
+    },
+    "./signers": {
+      "types": "./dist/signers/index.d.ts",
+      "import": "./dist/signers/index.js"
+    },
+    "./desktop": {
+      "types": "./dist/desktop/index.d.ts",
+      "import": "./dist/desktop/index.js"
+    },
+    "./broker": {
+      "types": "./dist/broker/index.d.ts",
+      "import": "./dist/broker/index.js"
+    },
+    "./operator": {
+      "types": "./dist/operator/index.d.ts",
+      "import": "./dist/operator/index.js"
+    },
+    "./huddle": {
+      "types": "./dist/huddle/index.d.ts",
+      "import": "./dist/huddle/index.js"
+    },
+    "./actions": {
+      "types": "./dist/actions/index.d.ts",
+      "import": "./dist/actions/index.js"
+    },
+    "./errors": {
+      "types": "./dist/errors.d.ts",
+      "import": "./dist/errors.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --error-on-warnings .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:pkg": "publint --strict && attw --pack --profile esm-only",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm check:pkg"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
+    "@scure/base": "^1.2.6"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@biomejs/biome": "^2.4.6",
+    "@types/node": "^22.15.0",
+    "publint": "^0.3.12",
+    "tsdown": "^0.12.9",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "ws": "^8.18.2",
+    "@types/ws": "^8.18.1"
+  }
+}

@@ -1,0 +1,12 @@
+[tools]
+node = "22"
+pnpm = "latest"
+
+[tasks.check]
+run = "pnpm check"
+
+[tasks.test]
+run = "pnpm test"
+
+[tasks.build]
+run = "pnpm build"
