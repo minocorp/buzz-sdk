@@ -219,6 +219,11 @@ describe("Dual Transport, Policy Invariants (#5471), Realtime WS, Desktop & Oper
 
       if (url.pathname === "/upload" && req.method === "PUT") {
         const hash = sha256Hex(body);
+        if (req.headers["x-sha-256"] !== hash) {
+          res.writeHead(401, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "authentication failed" }));
+          return;
+        }
         const type = req.headers["content-type"] ?? "application/octet-stream";
         blobs.set(`${hash}.bin`, { data: body, type });
         res.writeHead(200, { "Content-Type": "application/json" });
